@@ -1,0 +1,614 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Egy-MediChain Design System */
+:root {
+  /* Primary Colors */
+  --navy: 222.2 47.4% 11.2%;
+  --gold: 43 96% 56%;
+  --white: 0 0% 100%;
+  
+  /* Semantic Colors */
+  --background: 222.2 47.4% 11.2%;
+  --foreground: 0 0% 100%;
+  --card: 222.2 47.4% 14%;
+  --card-foreground: 0 0% 100%;
+  --popover: 222.2 47.4% 14%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 43 96% 56%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --secondary: 222.2 30% 20%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 222.2 30% 18%;
+  --muted-foreground: 222.2 20% 65%;
+  --accent: 43 96% 56%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+  --success: 142 76% 36%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 222.2 47.4% 11.2%;
+  --border: 222.2 30% 22%;
+  --input: 222.2 30% 20%;
+  --ring: 43 96% 56%;
+  
+  /* Chart Colors */
+  --chart-1: 43 96% 56%;
+  --chart-2: 199 89% 48%;
+  --chart-3: 142 76% 36%;
+  --chart-4: 262 83% 58%;
+  --chart-5: 0 84% 60%;
+  
+  /* Radius */
+  --radius: 1rem;
+  
+  /* Sidebar */
+  --sidebar: 222.2 47.4% 8%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-primary: 43 96% 56%;
+  --sidebar-primary-foreground: 222.2 47.4% 11.2%;
+  --sidebar-accent: 222.2 30% 15%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 222.2 30% 18%;
+  --sidebar-ring: 43 96% 56%;
+}
+
+.light {
+  --background: 0 0% 98%;
+  --foreground: 222.2 47.4% 11.2%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 47.4% 11.2%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 47.4% 11.2%;
+  --primary: 222.2 47.4% 11.2%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 222.2 20% 92%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 222.2 20% 94%;
+  --muted-foreground: 222.2 30% 40%;
+  --accent: 43 96% 56%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+  --success: 142 76% 36%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 222.2 47.4% 11.2%;
+  --border: 222.2 20% 88%;
+  --input: 222.2 20% 88%;
+  --ring: 222.2 47.4% 11.2%;
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 222.2 47.4% 11.2%;
+  --sidebar-primary: 222.2 47.4% 11.2%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 222.2 20% 94%;
+  --sidebar-accent-foreground: 222.2 47.4% 11.2%;
+  --sidebar-border: 222.2 20% 88%;
+  --sidebar-ring: 222.2 47.4% 11.2%;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-arabic: var(--font-tajawal), 'Tajawal', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --color-navy: hsl(var(--navy));
+  --color-gold: hsl(var(--gold));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Glassmorphism utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-gold {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.15) 0%, rgba(251, 191, 36, 0.05) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Animated gradient background */
+.gradient-bg {
+  background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a, #1e3a5f);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Pulse glow */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.6); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Login page styles */
+.loginpage-root {
+  direction: ltr;
+}
+
+.loginpage-root html,
+.loginpage-root body,
+.loginpage-root #root,
+.loginpage-root #__next {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.loginpage-root body {
+  background: white;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: white;
+}
+
+.input-box input::-ms-reveal,
+.input-box input::-ms-clear {
+  display: none;
+}
+
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #f0f0f0 inset !important;
+  -webkit-text-fill-color: black !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: white;
+  margin: 0;
+  padding: 0;
+}
+
+.login-form_left {
+  flex: 1;
+  height: 100vh;
+  position: relative;
+  margin-left: -60px;
+  /* ده بيخلي الصورة تطلع على الـ form شوية */
+  z-index: 1;
+}
+
+
+.login-form_right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 60px 60px 10%;
+  height: 100vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  z-index: 0;
+}
+
+.login-form_left img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right;
+  display: block;
+}
+
+/* الجانب الأيمن - الفورم */
+.login-form_right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 60px 60px 10%;
+  height: 100vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  z-index: 0;
+}
+
+/* العنوان */
+.login-form_right h2 {
+  font-family: 'SF Pro', sans-serif;
+  font-weight: 700;
+  font-size: 60px;
+  line-height: 72px;
+  text-align: center;
+  color: #224A8A;
+  margin-bottom: 20px;
+}
+
+.login-form_right h2 span {
+  font-size: 60px;
+  color: #374151;
+}
+
+/* الوصف */
+.desc {
+  font-family: 'SF Pro', sans-serif;
+  font-weight: 510;
+  font-size: 24px;
+  line-height: 29px;
+  text-align: center;
+  color: #374151;
+  margin-bottom: 20px;
+}
+
+.desc span {
+  color: #5596FE;
+  font-weight: 700;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f0f0f0;
+  padding: 12px 15px;
+  border-radius: 50px;
+  margin-bottom: 15px;
+  transition: 0.3s;
+  position: relative;
+  /* ← زيد السطر ده */
+  overflow: hidden;
+}
+
+.input-box:focus-within {
+  box-shadow: 0 0 8px rgba(34, 74, 138, 0.3);
+}
+
+.password-box {
+  position: relative;
+}
+
+.toggle-eye {
+  position: absolute;
+  right: 15px;
+  top: 55%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #888;
+}
+
+.input-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  color: black;
+  flex: 1;
+}
+
+/* password */
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  width: 100%;
+  padding-right: 40px;
+  color: #000;
+}
+
+
+
+.toggle-eye:hover {
+  color: #224A8A;
+}
+
+/* options */
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  color: gray;
+  margin-bottom: 15px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.remember span {
+  font-size: 16px;
+  color: #555;
+}
+
+.forgot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  color: #224A8A;
+  font-size: 16px;
+}
+
+.forgot:hover {
+  text-decoration: underline;
+}
+
+/* الزرار */
+.login-form_right button {
+  padding: 12px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(90.03deg, #224A8A 27.42%, #9EBEF1 99.97%);
+  color: white;
+  cursor: pointer;
+  margin-top: 10px;
+  position: relative;
+  z-index: 10;
+  transition: all 0.2s ease;
+  box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* رسائل الخطأ */
+.field-error {
+  color: red;
+  font-size: 12px;
+  margin: -10px 0 10px 15px;
+}
+
+.error-msg {
+  color: red;
+  font-size: 12px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.remember input[type="checkbox"]:checked {
+  accent-color: #224A8A;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .login-form_right {
+    padding: 40px;
+  }
+
+  .login-form_right h2 {
+    font-size: 48px;
+  }
+
+  .login-form_right h2 span {
+    font-size: 48px;
+  }
+
+  .desc {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .login-form_left {
+    display: none;
+    /* ← اخبي الصورة على موبايل */
+  }
+
+  .login-form_right {
+    flex: none;
+    width: 100%;
+    padding: 40px 25px;
+    height: 100vh;
+    justify-content: center;
+  }
+
+  .login-form_right h2 {
+    font-size: 36px;
+  }
+
+  .login-form_right h2 span {
+    font-size: 36px;
+  }
+
+  .desc {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-form_right {
+    padding: 20px 20px;
+  }
+
+  .login-form_right h2 {
+    font-size: 28px;
+  }
+
+  .login-form_right h2 span {
+    font-size: 28px;
+  }
+
+  .desc {
+    font-size: 13px;
+  }
+
+  .input-box {
+    padding: 10px 12px;
+  }
+
+  .options {
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  button {
+    width: 100%;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .login-form_right h2 {
+    font-size: 26px;
+  }
+
+  .login-form_right h2 span {
+    font-size: 26px;
+  }
+
+  .desc {
+    font-size: 12px;
+  }
+
+  /* Google Login */
+  .divider {
+    display: flex;
+    align-items: center;
+    margin: 16px 0;
+    gap: 10px;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ddd;
+  }
+
+  .divider span {
+    color: #888;
+    font-size: 14px;
+  }
+
+  .google-btn-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+}
